@@ -298,7 +298,7 @@
           </div>
           <div class="w-px h-8" style="background: rgba(255,255,255,0.1);"></div>
           <div>
-            <span class="text-3xl font-black font-bebas tabular-nums" style="color: #F2B926;">102+</span>
+            <span id="live-count" class="text-3xl font-black font-bebas tabular-nums" style="color: #F2B926;">102+</span>
             <span class="text-sm ml-2 font-montserrat" style="color: rgba(255,255,255,0.6);">students coached &amp; counting</span>
           </div>
         </div>
@@ -906,6 +906,23 @@
         current = (current + 1) % words.length;
         words[current].setAttribute('data-active', 'true');
       }, 2200);
+    })();
+
+    // Live student count-up (re-plays from 0 on every page load/refresh)
+    (function() {
+      const el = document.getElementById('live-count');
+      if (!el) return;
+      const target = 102;
+      const duration = 2000;
+      let startTime = null;
+      el.textContent = '0+';
+      function step(timestamp) {
+        if (!startTime) startTime = timestamp;
+        const progress = Math.min((timestamp - startTime) / duration, 1);
+        el.textContent = Math.floor(progress * target) + '+';
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
     })();
   </script>
 
