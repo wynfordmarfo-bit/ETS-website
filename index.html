@@ -213,6 +213,16 @@
       transform: translateX(-50%) translateY(-120px) !important;
       opacity: 0 !important;
     }
+    /* Hide native play button on the hero background video (iOS/Safari when autoplay is blocked) */
+    .hero-video { pointer-events: none; }
+    .hero-video::-webkit-media-controls,
+    .hero-video::-webkit-media-controls-panel,
+    .hero-video::-webkit-media-controls-start-playback-button,
+    .hero-video::-webkit-media-controls-overlay-play-button {
+      display: none !important;
+      -webkit-appearance: none;
+      opacity: 0 !important;
+    }
   </style>
 </head>
 
@@ -269,7 +279,7 @@
 
     <!-- Background video -->
     <div class="absolute inset-0 z-0">
-      <video autoplay muted loop playsinline class="w-full h-full object-cover" style="opacity: 0.85;" poster="brand_assets/hero_poster.png">
+      <video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true" class="hero-video w-full h-full object-cover" style="opacity: 0.85;" poster="brand_assets/hero_poster.png">
         <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" type="video/mp4">
       </video>
       <div class="absolute inset-0" style="background: linear-gradient(to right, rgba(13,13,13,0.85) 0%, rgba(13,13,13,0.55) 50%, transparent 100%);"></div>
